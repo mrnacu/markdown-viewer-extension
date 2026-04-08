@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Viewer</title>
+  <link rel="stylesheet" href="renderer.css" />
+
+  <!-- All libraries are bundled locally — no internet required -->
+
+  <!-- DOMPurify — HTML sanitizer (must load before renderer.js uses it) -->
+  <script src="vendor/purify.min.js"></script>
+
+  <!-- marked.js — Markdown parser (UMD, sets window.marked) -->
+  <script src="vendor/marked.min.js"></script>
+
+  <!-- highlight.js — syntax highlighting (IIFE bundle, sets window.hljs) -->
+  <link rel="stylesheet" id="hljs-theme-light" href="vendor/hljs/github.min.css" />
+  <link rel="stylesheet" id="hljs-theme-dark"  href="vendor/hljs/github-dark.min.css" disabled />
+  <script src="vendor/hljs/hljs-bundle.min.js"></script>
+
+  <!-- mermaid.js — diagram rendering (sets globalThis.mermaid) -->
+  <script src="vendor/mermaid.min.js"></script>
+</head>
+<body>
+  <div id="toolbar">
+    <div id="toolbar-left">
+      <span id="file-icon">📄</span>
+      <span id="file-name">Loading…</span>
+    </div>
+    <div id="toolbar-right">
+      <button id="btn-toc" title="Toggle table of contents" aria-pressed="false">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="5"  x2="17" y2="5"/>
+          <line x1="3" y1="10" x2="17" y2="10"/>
+          <line x1="3" y1="15" x2="11" y2="15"/>
+        </svg>
+        TOC
+      </button>
+      <button id="btn-raw" title="Toggle raw markdown">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="7 8 3 12 7 16"/>
+          <polyline points="13 8 17 12 13 16"/>
+        </svg>
+        Raw
+      </button>
+      <button id="btn-theme" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path d="M10 2a8 8 0 1 0 8 8A8.009 8.009 0 0 0 10 2Zm0 14V4a6 6 0 0 1 0 12Z"/>
+        </svg>
+      </button>
+      <button id="btn-print" title="Print / Save as PDF">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="12" height="10" rx="1"/>
+          <path d="M4 8H2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-2"/>
+          <rect x="5" y="14" width="10" height="5" rx="0.5"/>
+          <circle cx="15" cy="11" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button id="btn-copy" title="Copy markdown to clipboard">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="3" width="11" height="13" rx="1.5"/>
+          <path d="M5 5H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="layout">
+    <nav id="toc-panel" aria-label="Table of contents">
+      <div id="toc-header">Contents</div>
+      <div id="toc-content"></div>
+    </nav>
+    <main id="content-area">
+      <article id="rendered" class="markdown-body"></article>
+      <pre id="raw-view" hidden></pre>
+    </main>
+  </div>
+
+  <div id="copy-toast">Copied!</div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
